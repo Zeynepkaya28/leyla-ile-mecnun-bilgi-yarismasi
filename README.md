@@ -2,6 +2,8 @@
 
 *Leyla ile Mecnun* dizisinin 7 sezonundan ve karakterlerinden derlenmiş, **357 soruluk**, tekrar etmeyen bir soru-cevap oyunu.
 
+**▶ Hemen oyna: https://zeynepkaya28.github.io/leyla-ile-mecnun-bilgi-yarismasi/**
+
 Hayran yapımıdır, resmi değildir.
 
 ## Özellikler
@@ -19,7 +21,9 @@ Hayran yapımıdır, resmi değildir.
 
 ## Nasıl oynanır
 
-`index.html` dosyasını tarayıcıda açman yeterli. Kurulum gerekmez.
+En kolayı oyunu [tarayıcıda açmak](https://zeynepkaya28.github.io/leyla-ile-mecnun-bilgi-yarismasi/); telefonda da bilgisayarda da çalışır.
+
+İstersen depoyu indirip `index.html` dosyasını tarayıcıda da açabilirsin. Kurulum gerekmez.
 
 ## Dosyalar
 
