@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leyla ile Mecnun bilgi yarışması</title>
+<meta name="claude:search" content="Leyla ile Mecnun dizisinin bütün sezonlarından ve karakterlerinden 357 soruluk, tekrar etmeyen bir bilgi yarışması. Tek başına ya da 2-4 kişi sırayla oynanır; süreli mod, jokerler, sesler ve rekor tablosu vardır, her cevaptan sonra bölüm bilgisi gösterilir. Deniz mavisi zemin üzerinde sarı vurgulu, oyun kutusu gibi bir ekran; trivia, quiz, soru-cevap oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f3f4,#06222a);--sea:light-dark(#0e4e5c,#0b3a45);--hi:light-dark(#0e4e5c,#f4b400);--card:light-dark(#ffffff,#0f2f37);--ink:light-dark(#10282e,#eaf4f5);--soft:light-dark(#4b6a71,#9fbcc2);--sun:#f4b400;--coral:light-dark(#d9482b,#ff7a5c);--ok:light-dark(#1d8a4e,#4ccf86);--line:light-dark(#cfe0e3,#1d4650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);color:#fff;padding:22px 16px 74px;position:relative;overflow:hidden}
+header .in{max-width:860px;margin:0 auto;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+header h1{font-size:clamp(32px,6vw,50px);color:#fff}
+header h1 span{color:var(--sun)}
+header p{margin:6px 0 0;color:#cfe6ea;max-width:56ch}
+header .wave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:80px}
+header .in>div:first-child{flex:1 1 280px}
+.cast{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin-top:16px;padding:4px 2px 8px}
+.cast figure{margin:0;flex:none;width:76px;text-align:center;scroll-snap-align:start}
+.cast figcaption{font-size:12px;font-weight:800;color:#d8ecef;margin-top:4px;line-height:1.2}
+.ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto;border:3px solid #ffffff40;transition:transform .2s}
+.ico svg{width:34px;height:34px}
+.cast figure:hover .ico{transform:translateY(-3px) rotate(-6deg)}
+.snd{flex:none;border:2px solid #ffffff55;background:#ffffff14;border-radius:999px;padding:8px 14px;min-height:44px;color:#fff;font-weight:800}
+</style>
+<header>
+  <div class="in">
+    <div>
+      <h1>Leyla ile Mecnun <span>bilgi yarışması</span></h1>
+      <p>Kireçburnu'nun bütün maceraları, 7 sezon, 144 bölüm. Bakalım kaç tanesini hatırlıyorsun?</p>
+    </div>
+    <button class="snd" id="snd" aria-pressed="true">Ses açık</button>
+    <div class="cast" id="cast"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50 Q150 20 300 48 T600 46 T900 44 T1200 46 V80 H0Z" fill="#1b6a79" opacity=".7"/>
+    <path d="M0 62 Q200 40 400 60 T800 58 T1200 60 V80 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+main{max-width:860px;margin:-42px auto 40px;padding:0 16px;position:relative}
+.box{background:var(--card);border-radius:22px;box-shadow:0 12px 40px rgb(0 40 50/.18);padding:clamp(18px,4vw,34px)}
+.lbl{font-weight:800;font-size:14px;color:var(--soft);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.names{display:none;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+.names input{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:transparent;min-height:44px;width:100%}
+.go{display:block;width:100%;margin-top:24px;border:0;border-radius:16px;background:var(--sun);color:#1d1600;font:800 22px "Baloo 2",sans-serif;padding:14px;min-height:56px;box-shadow:0 5px 0 #b98700}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #b98700}
+.pool{margin-top:14px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.pool button{background:none;border:0;color:var(--coral);font-weight:800;padding:8px 0;text-decoration:underline}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.rec{margin-top:22px;border-top:2px dashed var(--line);padding-top:16px}
+.rec h3{font-size:20px;margin-bottom:6px}
+.rec ol{margin:0;padding-inline-start:22px}
+.rec li{padding:3px 0}
+.rec small{color:var(--soft)}
+.empty{color:var(--soft);font-size:14px;margin:0}
+</style>
+<main>
+<section class="box" id="start">
+  <h2 style="font-size:30px">Turu ayarla</h2>
+  <div class="lbl">Kaç kişi oynuyor?</div>
+  <div class="chips" id="ppl"></div>
+  <div class="names" id="names"></div>
+  <div class="lbl">Kaç soru?</div>
+  <div class="chips" id="len"></div>
+  <div class="lbl">Hangi dönemden?</div>
+  <div class="chips" id="grp"></div>
+  <div class="lbl">Süre</div>
+  <div class="chips" id="tim"></div>
+  <button class="go" id="play">Oyuna başla</button>
+  <div class="pool" id="pool"></div>
+  <div class="rec"><h3>Rekorlar</h3><div id="recs"></div></div>
+</section>
+
+<style>
+#game{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.score{font:800 24px "Baloo 2",sans-serif;color:var(--hi)}
+.turn{display:none;margin-top:14px;border-radius:14px;background:var(--sea);color:#fff;padding:10px 14px;font:800 20px "Baloo 2",sans-serif}
+.turn span{color:var(--sun)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.ep{font-size:13px;font-weight:800;color:var(--soft)}
+.who{display:flex;align-items:center;gap:10px}
+.who .ico{width:44px;height:44px;border-width:2px;margin:0;border-color:var(--line)}
+.who .ico svg{width:26px;height:26px}
+.clock{flex:none;width:52px;height:52px;border-radius:50%;display:none;place-items:center;font:800 20px "Baloo 2",sans-serif;background:conic-gradient(var(--sun) var(--p,100%),var(--line) 0)}
+.clock span{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.clock.low{background:conic-gradient(var(--coral) var(--p,100%),var(--line) 0)}
+.q{font:700 clamp(22px,3.6vw,30px)/1.2 "Baloo 2",sans-serif;margin:6px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;border:2px solid var(--line);background:transparent;border-radius:16px;padding:12px 14px;min-height:56px;font-weight:700;font-size:17px}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--sea)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,transparent);animation:shake .35s}
+.opt.no b{background:var(--coral);color:#fff}
+.opt.gone{opacity:.25}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.joker{border:2px dashed var(--sun);background:transparent;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
+.joker:disabled{opacity:.35;cursor:default}
+.info{display:none;margin-top:18px;border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--sun) 18%,transparent);border-inline-start:6px solid var(--sun);animation:pop .25s}
+.info h3{font-size:20px;margin-bottom:4px}
+.gain{color:var(--ok)}
+.next{margin-inline-start:auto;border:0;border-radius:12px;background:var(--sea);color:#fff;font-weight:800;padding:10px 20px;min-height:44px;display:none}
+.streak{color:var(--coral)}
+.mini{display:none;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;font-weight:700;color:var(--soft)}
+.mini b{color:var(--ink)}
+.quit{background:none;border:0;color:var(--soft);font-weight:700;text-decoration:underline;padding:8px 0;min-height:44px}
+</style>
+<section class="box" id="game">
+  <div class="top">
+    <span id="count">Soru 1 / 10</span>
+    <span class="streak" id="streak"></span>
+    <span class="score" id="score">0 puan</span>
+  </div>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <div class="mini" id="mini"></div>
+  <div class="turn" id="turn"></div>
+  <div class="row"><div class="who"><span id="wico"></span><span class="ep" id="ep"></span></div><div class="clock" id="clock"><span id="sec">20</span></div></div>
+  <h2 class="q" id="q"></h2>
+  <div class="opts" id="opts"></div>
+  <div class="info" id="info"><h3 id="verdict"></h3><div id="note"></div></div>
+  <div class="tools">
+    <button class="joker" id="j50">Yarı yarıya</button>
+    <button class="joker" id="jpass">Pas geç</button>
+    <button class="next" id="next">Sonraki soru →</button>
+  </div>
+  <button class="quit" id="quit">Turu bitir</button>
+</section>
+
+<style>
+#end{display:none;text-align:center}
+.big{font:800 clamp(56px,12vw,96px)/1 "Baloo 2",sans-serif;color:var(--hi);margin:10px 0}
+.rank{font:800 26px "Baloo 2",sans-serif;color:var(--coral)}
+.end-p{color:var(--soft);max-width:46ch;margin:8px auto 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.stats div{border:2px solid var(--line);border-radius:14px;padding:10px}
+.stats strong{display:block;font:800 28px "Baloo 2",sans-serif}
+.stats span{font-size:13px;color:var(--soft)}
+.podium{display:grid;gap:8px;margin-top:18px;text-align:start}
+.pl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.pl:first-child{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 15%,transparent)}
+.pl strong{font:800 24px "Baloo 2",sans-serif}
+.pl small{color:var(--soft)}
+.miss{text-align:start;margin-top:22px}
+.miss h3{font-size:20px;margin-bottom:8px}
+.miss li{margin-bottom:8px}
+.miss small{color:var(--soft)}
+footer{max-width:860px;margin:0 auto 30px;padding:0 16px;font-size:13px;color:var(--soft)}
+</style>
+<section class="box" id="end">
+  <div class="rank" id="rank"></div>
+  <div class="big" id="final"></div>
+  <p class="end-p" id="rtext"></p>
+  <div id="sum"></div>
+  <button class="go" id="again">Yeni tur</button>
+  <div class="miss" id="miss"></div>
+</section>
+</main>
+<footer>Hayran yapımı, resmi olmayan bir oyundur. Sorular bölüm özetlerinden ve karakter listelerinden hazırlandı; bölüm adları ve sezon numaraları TheTVDB sıralamasına göre verildi. Cevaplanan sorular ve rekorlar bu tarayıcıda saklanır; havuz bitmeden aynı soru bir daha gelmez. Klavye: 1–4 cevap, Enter sonraki soru.</footer>
+
+<script>
+/*SORULAR*/
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LENS=[[10,"10 soru"],[25,"25 soru"],[50,"50 soru"],[0,"Maraton (hepsi)"]];
+const GRPS=[["all","Hepsi"],[1,"1. sezon"],[2,"2. sezon"],[3,"3. sezon"],[4,"Exxen (4-7)"],[0,"Karakterler ve oyuncular"]];
+const PPL=[[1,"Tek başıma"],[2,"2 kişi"],[3,"3 kişi"],[4,"4 kişi"]];
+const TIMS=[[0,"Süresiz"],[20,"20 saniye"],[10,"10 saniye (zor)"]];
+const DEF=["Mecnun","İsmail Abi","Erdal","Yavuz"];
+const RANKS=[[0,"Yedek Kamil","Kulübeden maçı izledin. Forma şansı bir sonraki turda!"],[.35,"Erdal Bakkal'ın veresiye müşterisi","Bir şeyler hatırlıyorsun ama defterde hâlâ borcun var."],[.6,"Kireçburnu Çakalı","Mahallenin adamısın. Ekip seni yanında ister."],[.8,"İsmail Abi","Genlerinde var bu iş. Neredeyse her şeyi biliyorsun."],[.95,"Aksakallı Dede","Her şeyi biliyorsun. Asa artık sende."]];
+const SV=b=>`<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const CH=[
+ {k:"kamil",n:"Yedek Kamil",c:"#2e7d4f",re:/Kamil/,i:SV('<path d="M15 9l-8 6 4 7 4-2v19h18V20l4 2 4-7-8-6h-5a4 4 0 0 1-8 0z" fill="#fff" fill-opacity=".15"/><path d="M21 26h3v10M27 27a2.5 2.5 0 1 1 3 2.5L27 36h5"/>')},
+ {k:"ismail",n:"İsmail Abi",c:"#2a6fdb",re:/İsmail/,i:SV('<path d="M8 30h32l-5 8H13z" fill="#fff" fill-opacity=".2"/><path d="M24 8v22M25 11l12 16H25"/><path d="M6 43c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0"/>')},
+ {k:"erdal",n:"Erdal Bakkal",c:"#c2410c",re:/Erdal|[Bb]akkal|veresiye|Erdalî/,i:SV('<path d="M24 9v29M15 39h18M9 14h30"/><path d="M9 14l-5 11h10zM39 14l-5 11h10z"/><path d="M4 25a5 4 0 0 0 10 0M34 25a5 4 0 0 0 10 0" fill="#fff" fill-opacity=".2"/>')},
+ {k:"iskender",n:"İskender'in taksisi",c:"#b8860b",re:/İskender(?! Baba)?|[Tt]aksi/,i:SV('<rect x="20" y="8" width="8" height="5" rx="1" fill="#fff" fill-opacity=".3"/><path d="M13 22l4-8h14l4 8"/><rect x="6" y="22" width="36" height="11" rx="4" fill="#fff" fill-opacity=".15"/><circle cx="15" cy="35" r="4" fill="#b8860b"/><circle cx="33" cy="35" r="4" fill="#b8860b"/>')},
+ {k:"yavuz",n:"Yavuz",c:"#6d28d9",re:/Yavuz/,i:SV('<path d="M5 20c6-5 12-5 19 0 7-5 13-5 19 0-1 9-7 13-12 11-3-1-5-4-7-4s-4 3-7 4c-5 2-11-2-12-11z" fill="#fff" fill-opacity=".2"/><path d="M12 21c2-2 5-2 7 0M29 21c2-2 5-2 7 0"/>')},
+ {k:"dede",n:"Aksakallı Dede",c:"#0f766e",re:/[Dd]ede|asa(sı|yı|nı)/,i:SV('<path d="M30 8c-8-1-11 8-4 10"/><path d="M26 18L19 42"/><path d="M33 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff"/>')},
+ {k:"karabasan",n:"Karabasan",c:"#374151",re:/Karabasan|Arda'nın babası/,i:SV('<path d="M14 30a7 7 0 0 1 1-14 10 10 0 0 1 19 2 6 6 0 0 1 0 12z" fill="#fff" fill-opacity=".2"/><path d="M24 30l-4 7h6l-4 7"/>')},
+ {k:"arkadas",n:"Arzu ile Sema",c:"#db2777",re:/Arzu|Sema\b|Sena/,i:SV('<circle cx="17" cy="15" r="5" fill="#fff" fill-opacity=".25"/><circle cx="31" cy="15" r="5" fill="#fff" fill-opacity=".25"/><path d="M8 38c0-8 4-13 9-13s9 5 9 13M22 38c0-8 4-13 9-13s9 5 9 13"/><path d="M24 30l0 0"/>')},
+ {k:"arda",n:"Arda'nın Eyfel Kulesi",c:"#1e40af",re:/Arda(?!'nın babası|Dan)/,i:SV('<path d="M22 16l2-10 2 10M14 42c5-8 7-16 8-26M34 42c-5-8-7-16-8-26M21 22h6M17 31h14M19 42q5-8 10 0"/>')},
+ {k:"metin",n:"Metonya Kralı",c:"#9d174d",re:/Metin|Metonya/,i:SV('<path d="M8 34l-2-20 10 8 8-13 8 13 10-8-2 20z" fill="#fff" fill-opacity=".2"/><path d="M9 40h30"/>')},
+ {k:"leyla",n:"Leyla",c:"#e11d48",re:/Leyla(?! ile Mecnun)/,i:SV('<circle cx="24" cy="16" r="8" fill="#fff" fill-opacity=".2"/><path d="M24 12c3 0 4 3 2 4s-5 0-4-3M24 24v18M24 33c-5-1-8-4-8-8 5 0 8 3 8 8"/>')},
+ {k:"mecnun",n:"Mecnun",c:"#be123c",re:/Mecnun/,i:SV('<path d="M24 40C11 31 6 23 9 16c3-6 11-6 15 1 4-7 12-7 15-1 3 7-2 15-15 24z" fill="#fff" fill-opacity=".2"/><path d="M21 18v11h7"/>')},
+{k:"nurten",n:"Nurten'in kurabiyesi",c:"#a16207",re:/Nurten/,i:SV('<circle cx="24" cy="24" r="15" fill="#fff" fill-opacity=".2"/><circle cx="19" cy="19" r="2" fill="#fff"/><circle cx="29" cy="21" r="2" fill="#fff"/><circle cx="22" cy="29" r="2" fill="#fff"/><circle cx="30" cy="30" r="1.6" fill="#fff"/>')},
+ {k:"kaan",n:"Kaan'ın gözlüğü",c:"#0369a1",re:/Kaan/,i:SV('<circle cx="15" cy="26" r="7" fill="#fff" fill-opacity=".2"/><circle cx="33" cy="26" r="7" fill="#fff" fill-opacity=".2"/><path d="M22 25c1-2 3-2 4 0M8 24L5 18M40 24l3-6"/>')},
+ {k:"top",n:"Kamil'in topu",c:"#15803d",re:/[Hh]alı [Ss]aha|futbol|[Ff]orma|maç/,i:SV('<circle cx="24" cy="24" r="16" fill="#fff" fill-opacity=".15"/><path d="M24 17l6 4-2 7h-8l-2-7z" fill="#fff"/><path d="M24 17V8M30 21l8-3M28 28l5 7M20 28l-5 7M18 21l-8-3"/>')},
+ {k:"cay",n:"Erdal Bakkal'ın çayı",c:"#9a3412",re:/[Çç]ay(?!ı[a-z])|kahve|Kireçburnu/,i:SV('<path d="M15 14h18l-2 7c-1 3-1 6 0 9l1 6a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3l1-6c1-3 1-6 0-9z" fill="#fff" fill-opacity=".2"/><path d="M17 23h14"/><path d="M10 43h28"/><path d="M21 6c-2 2 2 3 0 5M27 6c-2 2 2 3 0 5"/>')},
+
+];
+const icoHTML=c=>`<span class="ico" style="background:${c.c}" title="${c.n}">${c.i}</span>`;
+const ORDER=["mecnun","leyla","arkadas","ismail","erdal","cay","nurten","iskender","yavuz","kaan","dede","kamil","top","karabasan","arda","metin"];
+$("cast").innerHTML=ORDER.map(k=>CH.find(c=>c.k===k)).map(c=>`<figure>${icoHTML(c)}<figcaption>${c.n}</figcaption></figure>`).join("");
+const whoFor=q=>CH.find(c=>c.re.test(q[0]))||CH.find(c=>c.re.test(q[5]))||null;
+const GRP_NAME=Object.fromEntries(GRPS.map(([v,t])=>[v,t]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let used=new Set(get("lm_used",[]));
+let cfg=Object.assign({len:10,grp:"all",ppl:1,tim:0,snd:true,names:DEF.slice()},get("lm_cfg",{}));
+const saveCfg=()=>put("lm_cfg",cfg);
+const ids=Q.map((q,i)=>i);
+const inGrp=i=>cfg.grp==="all"||Q[i][7]===cfg.grp;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* sesler */
+let AC;
+function tone(seq){if(!cfg.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;for(const[f,d,type]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8}}catch(e){}}
+const SFX={ok:()=>tone([[523,.12],[659,.12],[784,.22]]),no:()=>tone([[220,.18,"sawtooth"],[165,.3,"sawtooth"]]),tick:()=>tone([[880,.05,"square"]]),end:()=>tone([[392,.15],[523,.15],[659,.15],[784,.35]])};
+const sndBtn=$("snd");
+function sndUI(){sndBtn.textContent=cfg.snd?"Ses açık":"Ses kapalı";sndBtn.setAttribute("aria-pressed",cfg.snd)}
+sndBtn.onclick=()=>{cfg.snd=!cfg.snd;saveCfg();sndUI();SFX.ok()};sndUI();
+
+/* başlangıç ekranı */
+function chips(el,list,key){el.innerHTML=list.map(([v,t])=>`<button class="chip" data-v="${v}" aria-pressed="${v===cfg[key]}">${t}</button>`).join("");el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cfg[key]=list.find(x=>String(x[0])===b.dataset.v)[0];saveCfg();[...el.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pool();names()}}
+chips($("ppl"),PPL,"ppl");chips($("len"),LENS,"len");chips($("grp"),GRPS,"grp");chips($("tim"),TIMS,"tim");
+function names(){const n=$("names");if(cfg.ppl<2){n.style.display="none";return}n.style.display="grid";const cur=[...n.querySelectorAll("input")].map(i=>i.value);n.innerHTML=Array.from({length:cfg.ppl},(_,i)=>`<input aria-label="${i+1}. oyuncunun adı" maxlength="18" value="${esc(cur[i]??cfg.names[i]??DEF[i])}">`).join("");n.oninput=()=>{[...n.querySelectorAll("input")].forEach((x,i)=>cfg.names[i]=x.value);saveCfg()}}
+function pool(){const all=ids.filter(inGrp),fresh=all.filter(i=>!used.has(i));$("pool").innerHTML=`<span>Bu dönemde ${all.length} soru var, <b>${fresh.length}</b> tanesi henüz sorulmadı.</span>`+(used.size?`<button id="reset">Sorulanları sıfırla</button>`:"");const r=$("reset");if(r)r.onclick=()=>{used=new Set();put("lm_used",[]);pool()}}
+function recs(){const r=get("lm_rec",[]);$("recs").innerHTML=r.length?`<ol>${r.map(x=>`<li><b>${esc(x.n)}</b> · ${x.s} puan <small>(${x.r}/${x.t} doğru · ${esc(x.g)}${x.tim?` · ${x.tim} sn`:""} · ${esc(x.d)})</small></li>`).join("")}</ol>`:`<p class="empty">Henüz rekor yok. İlk turu oyna, adın buraya yazılsın.</p>`}
+pool();names();recs();
+function show(id){for(const s of["start","game","end"])$(s).style.display=s===id?"block":"none";scrollTo({top:0,behavior:"smooth"})}
+
+/* oyun */
+let S,timer;
+$("play").onclick=()=>{
+  const all=ids.filter(inGrp);let fresh=shuffle(all.filter(i=>!used.has(i)));
+  const k=cfg.ppl;let want=cfg.len||all.length;if(k>1)want=Math.max(k,Math.floor(want/k)*k);
+  if(fresh.length<want){const rest=shuffle(all.filter(i=>used.has(i)));all.forEach(i=>used.delete(i));put("lm_used",[...used]);fresh=fresh.concat(rest)}
+  const P=Array.from({length:cfg.ppl},(_,i)=>({n:(cfg.ppl>1?(cfg.names[i]||"").trim():"")||(cfg.ppl>1?DEF[i]:"Sen"),score:0,right:0,asked:0,streak:0,best:0,j50:2,jpass:1}));
+  S={list:fresh.slice(0,want),n:0,P,miss:[]};
+  show("game");ask()};
+const cur=()=>S.P[S.n%S.P.length];
+function mini(){const m=$("mini");if(S.P.length<2){m.style.display="none";return}m.style.display="flex";m.innerHTML=S.P.map(p=>`<span>${esc(p.n)}: <b>${p.score}</b></span>`).join("")}
+function ask(){
+  const i=S.list[S.n],q=Q[i],p=cur();
+  S.opts=shuffle([1,2,3,4]);S.done=false;
+  $("count").textContent=`Soru ${S.n+1} / ${S.list.length}`;
+  $("prog").style.width=(S.n/S.list.length*100)+"%";
+  const t=$("turn");if(S.P.length>1){t.style.display="block";t.innerHTML=`Sıra <span>${esc(p.n)}</span>'da`}else t.style.display="none";
+  $("ep").textContent=q[5];$("q").textContent=q[0];
+  const w=whoFor(q);$("wico").innerHTML=w?icoHTML(w):"";
+  $("opts").innerHTML=S.opts.map((k,x)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[x]}</b><span>${esc(q[k])}</span></button>`).join("");
+  $("info").style.display="none";$("next").style.display="none";
+  $("j50").textContent=`Yarı yarıya (${p.j50})`;$("j50").disabled=!p.j50;
+  $("jpass").textContent=`Pas geç (${p.jpass})`;$("jpass").disabled=!p.jpass;
+  $("score").textContent=(S.P.length>1?esc(p.n)+": ":"")+p.score+" puan";
+  $("streak").textContent=p.streak>1?`${p.streak} doğru üst üste!`:"";
+  mini();startClock();
+}
+function startClock(){
+  clearInterval(timer);const c=$("clock");
+  if(!cfg.tim){c.style.display="none";return}
+  c.style.display="grid";S.left=cfg.tim;S.t0=performance.now();draw();
+  timer=setInterval(()=>{const el=(performance.now()-S.t0)/1000;const left=Math.max(0,Math.ceil(cfg.tim-el));if(left!==S.left){S.left=left;if(left<=3&&left>0)SFX.tick()}draw(el);if(el>=cfg.tim){clearInterval(timer);answer(-1)}},100);
+  function draw(el=0){c.style.setProperty("--p",Math.max(0,100-el/cfg.tim*100)+"%");$("sec").textContent=S.left;c.classList.toggle("low",S.left<=3)}
+}
+function answer(k){
+  if(S.done)return;S.done=true;clearInterval(timer);
+  const i=S.list[S.n],q=Q[i],p=cur(),good=k===1;
+  used.add(i);put("lm_used",[...used]);p.asked++;
+  [...$("opts").children].forEach(b=>{b.disabled=true;const bk=+b.dataset.k;if(bk===1)b.classList.add("ok");else if(bk===k)b.classList.add("no")});
+  let gain=0;
+  if(good){p.right++;p.streak++;p.best=Math.max(p.best,p.streak);gain=10+Math.min(p.streak-1,5)*2;if(cfg.tim){gain+=Math.round(S.left/cfg.tim*10)}p.score+=gain;SFX.ok()}
+  else{p.streak=0;S.miss.push([i,p.n]);if(k)SFX.no()}
+  const yes=["Bildin!","Aynen öyle!","Genlerinde var!","Helal olsun!","Laps diye bildin!"];
+  $("verdict").innerHTML=good?`${yes[Math.floor(Math.random()*yes.length)]} <span class="gain">+${gain}</span>`:esc((k===-1?"Süre doldu. ":k?"Olmadı. ":"Pas geçtin. ")+"Doğrusu: "+q[1]);
+  $("note").textContent=q[6];
+  $("info").style.display="block";$("next").style.display="block";
+  $("next").textContent=S.n+1<S.list.length?"Sonraki soru →":"Sonucu gör →";
+  $("score").textContent=(S.P.length>1?p.n+": ":"")+p.score+" puan";
+  $("streak").textContent=p.streak>1?`${p.streak} doğru üst üste!`:"";
+  $("j50").disabled=true;$("jpass").disabled=true;mini();
+  $("next").focus({preventScroll:true});
+}
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(b&&!b.disabled)answer(+b.dataset.k)};
+$("j50").onclick=()=>{const p=cur();if(!p.j50||S.done)return;p.j50--;let n=0;shuffle([...$("opts").children]).forEach(b=>{if(b.dataset.k!=="1"&&n<2){b.disabled=true;b.classList.add("gone");n++}});$("j50").textContent=`Yarı yarıya (${p.j50})`;$("j50").disabled=true};
+$("jpass").onclick=()=>{const p=cur();if(!p.jpass||S.done)return;p.jpass--;answer(0)};
+$("next").onclick=()=>{S.n++;if(S.n<S.list.length)ask();else end()};
+$("quit").onclick=()=>{clearInterval(timer);if(S.done)S.n++;S.list=S.list.slice(0,Math.max(S.n,1));end()};
+function end(){
+  clearInterval(timer);SFX.end();
+  const P=[...S.P].sort((a,b)=>b.score-a.score),w=P[0],t=Math.max(w.asked,1),r=w.right/t;
+  let R=RANKS[0];for(const x of RANKS)if(r>=x[0])R=x;
+  const d=new Date(),ds=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;
+  let rec=get("lm_rec",[]);
+  for(const p of S.P)if(p.asked)rec.push({n:p.n,s:p.score,r:p.right,t:p.asked,g:GRP_NAME[cfg.grp],tim:cfg.tim,d:ds});
+  rec.sort((a,b)=>b.s-a.s);const top=rec.slice(0,5);put("lm_rec",top);
+  const isRec=top.some(x=>x.n===w.n&&x.s===w.score)&&w.score>0;
+  if(S.P.length>1){
+    const tied=P.filter(p=>p.score===w.score);
+    if(tied.length>1){$("rank").textContent="Berabere!";$("final").textContent=w.score+" puan";$("rtext").textContent=tied.map(p=>p.n).join(" ve ")+" eşit bitirdi. Bir tur daha atın!"}
+    else{$("rank").textContent="Kazanan";$("final").textContent=w.n;$("rtext").textContent=`${w.score} puanla turu aldı. Unvanı: ${R[1]}.`+(isRec?" Rekor tablosuna girdi!":"")}
+    $("sum").innerHTML=`<div class="podium">${P.map((p,x)=>`<div class="pl"><strong>${x+1}.</strong><div><b>${esc(p.n)}</b><br><small>${p.right}/${p.asked} doğru · en uzun seri ${p.best}</small></div><strong>${p.score}</strong></div>`).join("")}</div>`;
+  }else{
+    $("rank").textContent=R[1];$("final").textContent=`${w.right}/${w.asked}`;$("rtext").textContent=R[2]+(isRec?" Yeni rekor!":"");
+    $("sum").innerHTML=`<div class="stats"><div><strong>${w.score}</strong><span>puan</span></div><div><strong>${Math.round(r*100)}%</strong><span>başarı</span></div><div><strong>${w.best}</strong><span>en uzun seri</span></div></div>`;
+  }
+  $("miss").innerHTML=S.miss.length?`<h3>Kaçırılanlar</h3><ul>${S.miss.map(([i,n])=>`<li>${esc(Q[i][0])}<br><b>${esc(Q[i][1])}</b> <small>· ${esc(Q[i][5])}${S.P.length>1?" · "+esc(n):""}</small></li>`).join("")}</ul>`:"";
+  show("end");pool();recs()}
+$("again").onclick=()=>{show("start");pool();names()};
+document.addEventListener("keydown",e=>{
+  if($("game").style.display!=="block"||e.target.tagName==="INPUT")return;
+  const n="1234".indexOf(e.key);
+  if(n>=0&&!S.done){const b=$("opts").children[n];if(b&&!b.disabled)answer(+b.dataset.k)}
+  else if(e.key==="Enter"&&S.done&&document.activeElement!==$("next")){e.preventDefault();$("next").click()}
+});
+}
+</script>
+</body>
+</html>
